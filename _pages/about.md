@@ -28,4 +28,4 @@ Previously, I was a postdoctoral researcher at the University of Pennsylvania, w
    
 1. **Classical Learning Theory**: Studying Generalization (Rademacher complexity, Uniform stability, Pac-Bayes), Optimization (non-convex, non-smooth problem).
 
-**[Announcement]** I am actively looking for PhD students for Fall 2027, as well as research assistants and research interns. If you are interested, please feel free to reach out via email.
+I am actively looking for PhD students for Spring/Fall 2028, as well as research assistants and research interns. If you are interested, please feel free to reach out via email.
