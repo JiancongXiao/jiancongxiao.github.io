@@ -77,12 +77,60 @@ layout: default
     {% if site.newsletter.enabled and site.footer_fixed %}
       {% include scripts/newsletter.liquid center=true %}
     {% endif %}
-    <div style="display: flex; justify-content: center;">
+    <style>
+      #visitor-globe { display: flex; flex-direction: column; align-items: center; }
+      #visitor-globe .mmvst_map { background: #fbf8f0; box-shadow: 0 0 0 1px #b99a5d; }
+      #visitor-globe .mmvst_map_f, #visitor-globe .mmvst_map_b { filter: url(#burgundy-land); }
+      #visitor-globe .mmvst_ref_top { opacity: .48; }
+      #visitor-globe .mmvstarker { fill: #edc26a; stroke: #58172b; stroke-width: 1.2px; }
+      #visitor-globe .clstr_new, #visitor-globe .mmvstarker:hover { fill: #fff2a0; }
+      #visitor-globe .visitor-total { margin: .6rem 0 1rem; font-size: .96rem; color: var(--global-text-color); }
+      #visitor-globe .visitor-total strong { color: var(--global-theme-color); font-variant-numeric: tabular-nums; }
+    </style>
+    <div id="visitor-globe">
+      <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+        <defs>
+          <filter id="burgundy-land" color-interpolation-filters="sRGB">
+            <feFlood flood-color="#721d38" result="wine"/>
+            <feComposite in="wine" in2="SourceAlpha" operator="in"/>
+          </filter>
+        </defs>
+      </svg>
       {% comment %}
         Original ClustrMaps embed, kept inactive for possible recovery of prior statistics.
         <script type="text/javascript" id="clstr_globe" src="//clustrmaps.com/globe.js?d=-85n8yjYLOZfkdMP3F1VDOwk1ePYu0ilqgh3giUEUiI&w=300&h=300"></script>
       {% endcomment %}
       <script type="text/javascript" id="mmvst_globe" src="https://mapmyvisitors.com/globe.js?d=AwrprPX1twQLsaui2n4E-gt2_pbzORtEyADE8WQc2gI&amp;w=300&amp;h=300"></script>
+      <a class="visitor-total" href="https://mapmyvisitors.com/web/1ca6o" target="_blank" rel="noopener noreferrer">
+        <span>Visitor statistics</span><strong></strong>
+      </a>
     </div>
+    <script>
+      (() => {
+        const root = document.getElementById('visitor-globe');
+        const label = root.querySelector('.visitor-total span');
+        const count = root.querySelector('.visitor-total strong');
+        // The rotating map repeats its markers in two SVG groups. Count only the first.
+        function refresh() {
+          const group = root.querySelector('.dots_svg .svg_points');
+          if (!group) return;
+          const points = group.querySelectorAll('circle');
+          if (!points.length) return;
+          let visits = 0;
+          for (const point of points) {
+            const match = (point.getAttribute('title') || '').match(/^([\d,]+) (?:recent )?visits? from /);
+            if (!match) return;
+            visits += Number(match[1].replace(/,/g, ''));
+          }
+          const value = visits.toLocaleString('en-US');
+          if (count.textContent !== value) {
+            label.textContent = 'Total visits: ';
+            count.textContent = value;
+          }
+        }
+        new MutationObserver(refresh).observe(root, {childList: true, subtree: true, attributes: true, attributeFilter: ['title']});
+        refresh();
+      })();
+    </script>
   </article>
 </div>
