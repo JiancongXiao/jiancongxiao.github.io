@@ -72,4 +72,63 @@ html:not([data-theme="dark"]) #navbar :is(.nav-item.active, .nav-item:hover, .to
 html:not([data-theme="dark"]) .cv .list-group-item {
   background-color: var(--global-card-bg-color);
 }
+
+/* Night palette */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --global-bg-color: #1c171a;
+  --global-card-bg-color: #271f23;
+  --global-code-bg-color: #32262b;
+  --global-text-color: #f1e9dd;
+  --global-text-color-light: #c1b1ad;
+  --global-theme-color: #eca3b5;
+  --global-hover-color: #f2d49b;
+  --global-hover-text-color: #25161c;
+  --global-footer-bg-color: #21191c;
+  --global-footer-text-color: #cfbfba;
+  --global-footer-link-color: #f2d49b;
+  --global-divider-color: #554149;
+  --global-back-to-top-bg-color: #723049;
+  --global-back-to-top-text-color: #fbf3e6;
+  --global-newsletter-bg-color: #32262b;
+  --global-newsletter-text-color: #f1e9dd;
+  --global-distill-app-color: #f1e9dd;
+  --ivory-gold: #b99a5d;
+
+  #navbar {
+    background-color: #421627 !important;
+    border-bottom: 1px solid #967645;
+    opacity: 1;
+    --global-text-color: #fbf3e6;
+    --global-theme-color: #f2d49b;
+  }
+  #navbar .navbar-toggler .icon-bar { background-color: #fbf3e6 !important; }
+  #navbar .nav-item.active, #navbar .nav-item:hover {
+    background-color: rgba(255, 248, 234, .07);
+    box-shadow: inset 0 -2px #d6b477;
+  }
+  .profile img {
+    box-shadow: 0 0 0 4px var(--global-bg-color), 0 0 0 5px #967645 !important;
+  }
+  .post article > h2 {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    &::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, #967645, transparent);
+    }
+  }
+  .cv .list-group-item { background-color: var(--global-card-bg-color); }
+  .publications ol.bibliography li .abbr abbr, .cv .card .list-group-item .badge {
+    background-color: #792d46 !important;
+    color: #fff5e3 !important;
+  }
+  footer.fixed-bottom { border-top: 1px solid #765b3b; }
+  #visitor-globe .mmvst_map { background: #39292f; }
+  #visitor-globe #burgundy-land feFlood { flood-color: #d38097; }
+  #visitor-globe .mmvst_ref_top { opacity: .18; }
+}
 /*! purgecss end ignore */
