@@ -23,3 +23,53 @@ $max-content-width: {{ site.max_width }};
   "tabler-icons/tabler-icons-filled.scss",
   "tabler-icons/tabler-icons-outline.scss"
 ;
+
+/*! purgecss start ignore */
+/* Ivory and burgundy for the light theme */
+html:not([data-theme="dark"]) {
+  --global-bg-color: #fbf8f0;
+  --global-card-bg-color: #fbf8f0;
+  --ivory-gold: #b99a5d;
+}
+html:not([data-theme="dark"]) #navbar {
+  background-color: #5d142b !important;
+  opacity: 1;
+  --global-text-color: #fff8ea;
+  --global-theme-color: #fff8ea;
+  --global-hover-color: #fff8ea;
+  border-bottom: 1px solid var(--ivory-gold);
+  box-shadow: 0 2px 5px #61431b0a;
+}
+html:not([data-theme="dark"]) .profile img {
+  box-shadow: 0 0 0 4px var(--global-bg-color), 0 0 0 5px var(--ivory-gold), 0 5px 16px #5139141a !important;
+}
+html:not([data-theme="dark"]) .post article > h2 {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+html:not([data-theme="dark"]) .post article > h2::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, #b99a5da8, #b99a5d30);
+}
+html:not([data-theme="dark"]) footer.fixed-bottom {
+  border-top: 1px solid var(--ivory-gold);
+}
+
+html:not([data-theme="dark"]) #navbar :is(.navbar-brand, .nav-link, button, i) {
+  color: #fff8ea !important;
+}
+html:not([data-theme="dark"]) #navbar .navbar-toggler .icon-bar {
+  background-color: #fff8ea !important;
+}
+html:not([data-theme="dark"]) #navbar :is(.nav-item.active, .nav-item:hover, .toggle-container:hover) {
+  background-color: #ffffff18;
+  box-shadow: inset 0 -2px #e2c78d;
+}
+
+html:not([data-theme="dark"]) .cv .list-group-item {
+  background-color: var(--global-card-bg-color);
+}
+/*! purgecss end ignore */

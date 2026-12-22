@@ -2,14 +2,14 @@
 layout: page
 permalink: /publications/
 title: Publications
-description: In reversed chronological order | * denotes equal contribution
+description: In reversed chronological order
 nav: true
 nav_order: 2
 ---
 
 <!-- _pages/publications.md -->
 
-<!-- Bibsearch Feature -->
+<p class="small">{% include author_legend.liquid %}</p>
 
 {% include bib_search.liquid %}
 

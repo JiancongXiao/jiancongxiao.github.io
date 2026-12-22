@@ -15,6 +15,7 @@
   contents:
     - title: Assistant Professor
       institution: National University of Singapore
+      department: Department of Computer Science, School of Computing
       year: 2026 - Present
     - title: Postdoctoral Researcher
       institution: University of Pennsylvania
@@ -31,22 +32,25 @@
         - Advised by Prof. Zhi-Quan (Tom) Luo
       year: 2017 - 2023
       logo: cuhk.jpg
-    - title: M.S. in Mathematics
+    - title: M.Sc. in Mathematics
       institution: The Chinese University of Hong Kong
       year: 2014 - 2015
       logo: cuhk.jpg
-    - title: B.Econ., Mathematics Honors Program
+    - title: B.Econ. in Finance, Mathematics Honors Program
       institution: Sun Yat-sen University
       year: 2010 - 2014 
       logo: sysu.png
 
 
-- title: Industries Experience
+- title: Industry Experience
   type: time_table
   contents:
+    - title: Research Intern
+      institution: Tencent AI Lab
+      year: 2020 - 2022
     - title: Financial Engineer
       institution: GF Securities & Futures
-      year: 2015-2017
+      year: 2015 - 2017
       description:
         - Worked on option pricing and modeling. This experience helped clarify a strong long-term interest in theoretical research, which led to a transition to Ph.D. training.
 

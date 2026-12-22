@@ -53,6 +53,8 @@
     <div class="title">{{ entry.title }}</div>
     <!-- Author -->
     <div class="author">
+      {% assign marks = site.data.author_marks[entry.key] %}
+      {% if marks.alphabetical %}<span title="Alphabetical author order">(α–β)</span>&nbsp;{% endif %}
       {% assign author_array_size = entry.author_array | size %}
 
       {% assign author_array_limit = author_array_size %}
@@ -64,6 +66,10 @@
         {% assign author_is_self = false %}
         {%- assign author_last_name = author.last | regex_replace: '[*∗†‡§¶‖&^]', '' -%}
         {%- assign author_last_html = author.last | regex_replace: '([*∗†‡§¶‖&^]+)', '<sup>\1</sup>' -%}
+        {%- assign full_name = author.first | append: ' ' | append: author_last_name -%}
+        {%- if marks[full_name] -%}
+          {%- assign author_last_html = author_last_html | append: '<sup>' | append: marks[full_name] | append: '</sup>' -%}
+        {%- endif -%}
         {% if site.scholar.last_name contains author_last_name %}
           {% if site.scholar.first_name contains author.first %}
             {% assign author_is_self = true %}
