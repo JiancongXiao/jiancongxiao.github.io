@@ -1,0 +1,18 @@
+@font-face {
+  font-family: "Libre Baskerville";
+  src: url("../fonts/libre-baskerville/regular-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+#navbar .navbar-brand.title,
+#navbar .navbar-brand.title span,
+.post .post-title,
+.post article > h2,
+.post article > h2 > a,
+.publications h2.bibliography,
+.cv h3.card-title {
+  font-family: "Libre Baskerville", Georgia, serif;
+  font-weight: 400 !important;
+}
