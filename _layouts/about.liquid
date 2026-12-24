@@ -84,8 +84,6 @@ layout: default
       #visitor-globe .mmvst_ref_top { opacity: .48; }
       #visitor-globe .mmvstarker { fill: #edc26a; stroke: #58172b; stroke-width: 1.2px; }
       #visitor-globe .clstr_new, #visitor-globe .mmvstarker:hover { fill: #fff2a0; }
-      #visitor-globe .visitor-total { margin: .6rem 0 1rem; font-size: .96rem; color: var(--global-text-color); }
-      #visitor-globe .visitor-total strong { color: var(--global-theme-color); font-variant-numeric: tabular-nums; }
     </style>
     <div id="visitor-globe">
       <svg width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -101,40 +99,6 @@ layout: default
         <script type="text/javascript" id="clstr_globe" src="//clustrmaps.com/globe.js?d=-85n8yjYLOZfkdMP3F1VDOwk1ePYu0ilqgh3giUEUiI&w=300&h=300"></script>
       {% endcomment %}
       <script type="text/javascript" id="mmvst_globe" src="https://mapmyvisitors.com/globe.js?d=AwrprPX1twQLsaui2n4E-gt2_pbzORtEyADE8WQc2gI&amp;w=300&amp;h=300"></script>
-      <a class="visitor-total" href="https://mapmyvisitors.com/web/1ca6o" target="_blank" rel="noopener noreferrer">
-        <span>Visitor statistics</span><strong></strong>
-      </a>
     </div>
-    <script>
-      (() => {
-        const root = document.getElementById('visitor-globe');
-        const label = root.querySelector('.visitor-total span');
-        const count = root.querySelector('.visitor-total strong');
-        // Read aggregate visits only. The globe's location dots can omit visits.
-        async function refresh() {
-          try {
-            const response = await fetch('https://raw.githubusercontent.com/JiancongXiao/jiancongxiao.github.io/codex/visitor-count/visits.json', {
-              credentials: 'omit', referrerPolicy: 'no-referrer'
-            });
-            if (!response.ok) return;
-            const record = await response.json();
-            const visits = record.visits;
-            if (!Number.isSafeInteger(visits) || visits < 0) return;
-            label.textContent = 'Total visits: ';
-            count.textContent = visits.toLocaleString('en-US');
-            let stamp = root.querySelector('.visitor-total small');
-            if (!stamp) {
-              stamp = document.createElement('small');
-              count.parentNode.appendChild(stamp);
-            }
-            stamp.textContent = ' · as of ' + (record.asOf || '22 Dec 2026');
-          } catch (error) {
-            // Keep the statistics link available if the count cannot be loaded.
-          }
-        }
-        refresh();
-        setInterval(() => { if (!document.hidden) refresh(); }, 1800000);
-      })();
-    </script>
   </article>
 </div>
